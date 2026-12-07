@@ -1,0 +1,22 @@
+{
+  "name": "@boleta-usdc/indexer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18 <23" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test test/indexer.test.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0",
+    "drizzle-orm": "^0.44.0",
+    "pg": "^8.16.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "^5.9.3"
+  }
+}
