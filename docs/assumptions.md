@@ -69,3 +69,15 @@ disponible en este entorno.
 
 - [Fastify JWT](https://github.com/fastify/fastify-jwt)
 - [pg-boss](https://pgboss.io/introduction)
+
+## Estado de la fase 4
+
+El panel web usa React, Vite, Tailwind y TanStack Query. El cliente
+construye una transferencia USDC a un destino W, verifica Testnet en el
+RPC y pide la firma mediante Stellar Wallets Kit. Las pruebas locales de
+montos y enlaces pasaron. UNVERIFIED. Instalación y compilación del frontend,
+visualización en navegador, billetera y pago de punta a punta en Testnet.
+npm devolvió ENOTFOUND al consultar el paquete de Wallets Kit.
+
+- [Stellar SDK JavaScript y soporte CAP-84](https://github.com/stellar/js-stellar-sdk/releases/tag/v17.3.0)
+- [Stellar Wallets Kit](https://stellarwalletskit.dev/)

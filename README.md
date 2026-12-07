@@ -141,3 +141,34 @@ marca de procesamiento se confirman en la misma transacción.
 
 Para desactivar una cuenta, marca api_users.active como false. La API
 consulta la cuenta en cada solicitud protegida y aplica su ámbito actual.
+
+## Panel web y cobro por QR
+
+Desde la raíz, entra a apps/web, copia .env.example a .env y configura
+VITE_API_URL para la API. Añade el origen exacto de la web a CORS_ORIGINS
+en services/api. En desarrollo el origen será http://127.0.0.1:5173.
+
+```sh
+cd apps/web
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+Inicia sesión en el panel, abre o registra un punto de venta y usa su enlace
+de cobro o QR. El enlace abre el cliente de pago sin pedir una cuenta del
+panel. Si escaneas desde otro dispositivo, sirve la web en una dirección
+accesible para ese dispositivo. Un QR generado en 127.0.0.1 solo abre la web
+en el equipo que la ejecuta.
+
+En el cliente, revisa la dirección W, conecta una billetera Stellar de
+Testnet con USDC de prueba y XLM para comisiones, ingresa el monto y autoriza
+la transacción. Usa Verificar en Stellar para consultar el hash. El panel
+mostrará el pago cuando el indexador lo procese y el comprobante simulado
+cuando lo emita el worker.
+
+El QR usa un enlace HTTPS de la aplicación al servirla con TLS. Su contenido
+identifica el punto de venta y no fija un monto ni constituye una orden de
+venta. La página distingue la confirmación en Stellar de la conciliación
+en el panel.
