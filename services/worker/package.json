@@ -1,0 +1,21 @@
+{
+  "name": "@boleta-usdc/worker",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18 <23" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.0",
+    "pg": "^8.16.0",
+    "pg-boss": "12.41.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "^5.9.3"
+  }
+}
