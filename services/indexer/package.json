@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/main.ts",
     "check": "tsc --noEmit",
-    "test": "node --test test/indexer.test.ts"
+    "test": "node --test test/*.test.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.4.0",

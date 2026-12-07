@@ -42,8 +42,8 @@ export function decodePayment(event: RpcEvent, treasury: string): Payment | null
   const value = xdr.ScVal.fromXDR(event.value, "base64");
   if (value.switch().name !== "scvMap") return null;
   const fields = value.map() ?? [];
-  const get = (name: string) => fields.find(({ key }) => key().switch().name === "scvSymbol" &&
-    key().sym().toString() === name)?.val();
+  const get = (name: string) => fields.find((entry) => entry.key().switch().name === "scvSymbol" &&
+    entry.key().sym().toString() === name)?.val();
   const muxed = get("to_muxed_id");
   if (!muxed) return null;
 

@@ -6,7 +6,25 @@ import { parseUsdc } from "./payment.ts";
 export function Pay({ destination, name }: { destination: string; name: string }) {
   const [address, setAddress] = useState("");
   const [amount, setAmount] = useState("");
-  const [hash, setHash] = useState("");
+  const storageKey = `boleta-usdc:testnet-payment:${destination}`;
+  const [hash, setHash] = useState(() => {
+    const saved = sessionStorage.getItem(storageKey);
+    return saved && /^[a-f0-9]{64}$/.test(saved) ? saved : "";
+  });
+
+  function rememberPayment(transactionHash: string) {
+    sessionStorage.setItem(storageKey, transactionHash);
+    setHash(transactionHash);
+  }
+
+  function newPayment() {
+    sessionStorage.removeItem(storageKey);
+    setHash("");
+    setAmount("");
+    setStatus("pendiente");
+    payment.reset();
+    check.reset();
+  }
   const [status, setStatus] = useState<"confirmado" | "pendiente" | "fallido">("pendiente");
   const wallet = useMutation({
     mutationFn: async () => (await import("./wallet.ts")).connectWallet(),
@@ -15,7 +33,7 @@ export function Pay({ destination, name }: { destination: string; name: string }
   const payment = useMutation({
     mutationFn: async () => {
       const units = parseUsdc(amount.trim());
-      return (await import("./wallet.ts")).submitPayment(address, destination, units, setHash);
+      return (await import("./wallet.ts")).submitPayment(address, destination, units, rememberPayment);
     },
   });
   const check = useMutation({
@@ -57,6 +75,7 @@ export function Pay({ destination, name }: { destination: string; name: string }
         {check.isPending ? "Consultando…" : "Verificar en Stellar"}
       </button>
       {check.error && <p role="alert">{check.error.message}</p>}
+      {status !== "pendiente" && <button type="button" className="secondary" onClick={newPayment}>Preparar otro pago</button>}
     </div>}
   </section>;
 }

@@ -172,3 +172,10 @@ El QR usa un enlace HTTPS de la aplicación al servirla con TLS. Su contenido
 identifica el punto de venta y no fija un monto ni constituye una orden de
 venta. La página distingue la confirmación en Stellar de la conciliación
 en el panel.
+
+## Validación final
+
+Consulta [el alcance, las pruebas y el modelo de amenazas](docs/validacion-mvp.md).
+La integración automatizada usa PostgreSQL 16 y un evento sintético. La
+aceptación de punta a punta requiere además un pago real de prueba en Stellar
+Testnet y su comprobante simulado visible en el panel.

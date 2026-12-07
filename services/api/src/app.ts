@@ -30,6 +30,11 @@ export async function buildApp(store: ApiStore, secret: Buffer, origins: string[
   await app.register(rateLimit, { max: 120, timeWindow: "1 minute" });
   await app.register(jwt, { secret, sign: { algorithm: "HS256" }, verify: { algorithms: ["HS256"] } });
 
+  app.addHook("onSend", async (request, reply, payload) => {
+    if (request.routeOptions.url !== "/health") reply.header("Cache-Control", "no-store");
+    return payload;
+  });
+
   async function authenticate(request: FastifyRequest) {
     try {
       const decoded = claims.safeParse(await request.jwtVerify());
